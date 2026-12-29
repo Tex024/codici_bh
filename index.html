@@ -5,15 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Segreto</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; }
-    input, button { width: 100%; padding: .7rem; margin-top: .5rem; box-sizing: border-box; }
-    blockquote { margin: 1.5rem 0 0; padding: 1rem; border-left: 3px solid #333; font-size: 1.15rem; }
-    #err { color: #b00020; }
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #181a1f;
+      --muted: #5c6370;
+      --border: #dfe3ea;
+      --accent: #181a1f;
+      --accent-hover: #2f333d;
+      --err: #b00020;
+      --err-bg: #fdf2f4;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 28rem;
+      margin: 3.5rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    form, blockquote {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .hint {
+      margin: .3rem 0 .85rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    input, button {
+      width: 100%;
+      padding: .75rem .85rem;
+      margin-top: .5rem;
+      box-sizing: border-box;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input {
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      color: var(--text);
+    }
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    button {
+      margin-top: .85rem;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--accent-hover);
+    }
+    blockquote {
+      margin: 1.25rem 0 0;
+      border-left: 4px solid var(--accent);
+      font-size: 1.15rem;
+    }
+    #err {
+      color: var(--err);
+      font-size: .9rem;
+      margin: .75rem 0 0;
+      padding: .6rem .8rem;
+      border-radius: 8px;
+      background: var(--err-bg);
+    }
+    #err:empty {
+      display: none;
+    }
   </style>
 </head>
 <body>
   <form id="f">
-    <label for="pw">Password globale</label>
+    <label for="pw">Game password</label>
+    <p class="hint">Verrà comunicata durante la serata.</p>
     <input id="pw" type="password" required autocomplete="off" />
     <button type="submit">Svela</button>
   </form>
